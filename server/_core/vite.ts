@@ -7,20 +7,24 @@ import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 
 export async function setupVite(app: Express, server: Server) {
+  console.log("[Vite] setupVite called."); // Added log
   const serverOptions = {
     middlewareMode: true,
     hmr: { server },
     allowedHosts: true as const,
   };
 
+  console.log("[Vite] Creating Vite server..."); // Added log
   const vite = await createViteServer({
     ...viteConfig,
     configFile: false,
     server: serverOptions,
     appType: "custom",
   });
+  console.log("[Vite] Vite server created."); // Added log
 
   app.use(vite.middlewares);
+  console.log("[Vite] Vite middlewares applied."); // Added log
   app.use("*", async (req, res, next) => {
     const url = req.originalUrl;
 

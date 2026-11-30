@@ -179,9 +179,6 @@ function vitePluginAnalytics(): Plugin {
 const plugins = [
   react(),
   tailwindcss(),
-  jsxLocPlugin(),
-  vitePluginManusRuntime(),
-  vitePluginManusDebugCollector(),
   vitePluginAnalytics(),
 ];
 
@@ -200,9 +197,27 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "wouter"],
+          "vendor-three": ["three"],
+          "vendor-motion": ["framer-motion", "lenis"],
+          "vendor-i18n": ["i18next", "react-i18next"],
+        },
+      },
+    },
   },
   server: {
     host: true,
+    port: 3000, // Explicitly set client dev server port
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001', // Target backend server (will be dynamic based on backend startup)
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
     allowedHosts: [
       ".manuspre.computer",
       ".manus.computer",

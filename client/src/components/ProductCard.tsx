@@ -35,14 +35,12 @@ export default function ProductCard({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <Link href={`/product/${slug}`}>
-          <a className="block w-full h-full">
-            <img
-              src={image}
-              alt={name}
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-            />
-          </a>
+        <Link href={`/product/${slug}`} className="block w-full h-full">
+          <img
+            src={image}
+            alt={name}
+            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
         </Link>
 
         {/* Badges */}
@@ -79,12 +77,10 @@ export default function ProductCard({
       </div>
 
       {/* Product Info */}
-      <Link href={`/product/${slug}`}>
-        <a className="block">
-          <h3 className="text-sm font-medium mb-2 hover:underline">
-            {name}
-          </h3>
-        </a>
+      <Link href={`/product/${slug}`} className="block">
+        <h3 className="text-sm font-medium mb-2 hover:underline">
+          {name}
+        </h3>
       </Link>
 
       <p className="text-lg font-semibold text-black">

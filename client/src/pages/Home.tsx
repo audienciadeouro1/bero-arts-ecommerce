@@ -1,146 +1,140 @@
-import { Link } from 'wouter';
-import Layout from '@/components/Layout';
-import ProductCard from '@/components/ProductCard';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from "react";
+import Lenis from "lenis";
+import { useTranslation } from "react-i18next";
+import { ArrowUpRight } from "lucide-react";
+import LandingNav from "@/components/landing/LandingNav";
+import Hero3DStage from "@/components/landing/Hero3DStage";
+import ArtistStorySection from "@/components/landing/ArtistStorySection";
+import Gallery3DSection from "@/components/landing/Gallery3DSection";
+import ExperienceSection from "@/components/landing/ExperienceSection";
+import EncountersSection from "@/components/landing/EncountersSection";
+import VisitPlannerSection from "@/components/landing/VisitPlannerSection";
 
 export default function Home() {
-  const featuredProducts = [
-    {
-      id: 1,
-      slug: 'cantagalo-dreams',
-      name: 'Cantagalo Dreams',
-      price: '150.00',
-      image: 'https://via.placeholder.com/400x400?text=Cantagalo+Dreams',
-      isLimitedEdition: true,
-    },
-    {
-      id: 2,
-      slug: 'urban-soul',
-      name: 'Urban Soul',
-      price: '120.00',
-      image: 'https://via.placeholder.com/400x400?text=Urban+Soul',
-      isLimitedEdition: false,
-    },
-    {
-      id: 3,
-      slug: 'global-vibes',
-      name: 'Global Vibes',
-      price: '180.00',
-      image: 'https://via.placeholder.com/400x400?text=Global+Vibes',
-      isLimitedEdition: true,
-    },
-    {
-      id: 4,
-      slug: 'street-poetry',
-      name: 'Street Poetry',
-      price: '140.00',
-      image: 'https://via.placeholder.com/400x400?text=Street+Poetry',
-      isLimitedEdition: false,
-    },
-    {
-      id: 5,
-      slug: 'favela-rising',
-      name: 'Favela Rising',
-      price: '200.00',
-      image: 'https://via.placeholder.com/400x400?text=Favela+Rising',
-      isLimitedEdition: true,
-    },
-    {
-      id: 6,
-      slug: 'colors-of-life',
-      name: 'Colors of Life',
-      price: '160.00',
-      image: 'https://via.placeholder.com/400x400?text=Colors+of+Life',
-      isLimitedEdition: false,
-    },
-  ];
+  const { t } = useTranslation();
+  const [selectedExperience, setSelectedExperience] = useState<
+    "atelier" | "ipanema" | "commission"
+  >("atelier");
+  const [inquiredArtwork, setInquiredArtwork] = useState<string | null>(null);
+  const [showMobileFab, setShowMobileFab] = useState(false);
+
+  // Silky smooth scroll choreography on wheel while preserving native touch momentum on iOS/Android
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReduced || isCoarsePointer) return;
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  // Mobile floating Visit pill: only between Hero and Visit Planner, and only while the
+  // visitor scrolls up (hidden while reading downwards so it never covers headings/buttons)
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let scrollingUp = false;
+    const onScroll = () => {
+      const heroEl = document.getElementById("hero");
+      const visitEl = document.getElementById("visitar");
+      if (!heroEl || !visitEl) return;
+
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 8) {
+        scrollingUp = y < lastY;
+        lastY = y;
+      }
+
+      const pastHero = heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+      const inVisit = visitEl.getBoundingClientRect().top < window.innerHeight * 0.78;
+      setShowMobileFab(pastHero && !inVisit && scrollingUp);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollToSection = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleInquireArtwork = (artworkTitle: string) => {
+    setInquiredArtwork(artworkTitle);
+    setSelectedExperience("commission");
+    scrollToSection("#visitar");
+  };
+
+  const handleSelectExperience = (expKey: "atelier" | "ipanema" | "commission") => {
+    setSelectedExperience(expKey);
+    scrollToSection("#visitar");
+  };
 
   return (
-    <Layout>
-      {/* Hero Banner with Background Image */}
-      <section className="relative h-screen md:h-[600px] lg:h-[700px] overflow-hidden flex items-center">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: 'url(https://d2xsxph8kpxj0f.cloudfront.net/310419663029999541/RXRRrviZB7rnqmLbPsfFUZ/QUERIDÃONACOMUNIDADE.00_04_17_23.Quadro006_ee9e0a8a.webp)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
+    <div className="min-h-screen bg-[#11100E] text-[#F4EFE6]">
+      <LandingNav />
+
+      <main>
+        {/* ACT I: Iconic Rooftop Photo Portal + Real Three.js 3D Scroll Journey */}
+        <Hero3DStage
+          onExploreClick={() => scrollToSection("#historia")}
+          onVisitClick={() => scrollToSection("#visitar")}
+        />
+
+        {/* ACT II: Who Is Béro — Origin, Story, Territory Palette & Monumental Impact */}
+        <ArtistStorySection />
+
+        {/* ACT III: Interactive Three.js 3D Stretched Canvas Gallery & Brasileirinhos */}
+        <Gallery3DSection onInquireArtwork={handleInquireArtwork} />
+
+        {/* ACT IV: Tourist Experience in Rio — Caza do Béro, Ipanema & Travel-Ready Canvases */}
+        <ExperienceSection onSelectExperience={handleSelectExperience} />
+
+        {/* ACT V: 47 Countries, Real Tourist & Cultural Icon Encounters, Exhibitions Ledger */}
+        <EncountersSection />
+
+        {/* ACT VI: Interactive Visit Planner & Editorial Footer */}
+        <VisitPlannerSection
+          selectedExperience={selectedExperience}
+          onChangeExperience={setSelectedExperience}
+          inquiredArtwork={inquiredArtwork}
+          onClearArtwork={() => setInquiredArtwork(null)}
+        />
+      </main>
+
+      {/* Compact Right-Thumb Mobile Floating Pill (never covers reading text across viewport, desktop untouched) */}
+      <div
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 transition-all duration-300 md:hidden ${
+          showMobileFab
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-6 opacity-0"
+        }`}
+      >
+        <button
+          onClick={() => scrollToSection("#visitar")}
+          className="inline-flex min-h-[46px] items-center gap-2 border border-[#F4EFE6]/20 bg-[#D94B2B] px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#F4EFE6] uppercase shadow-[0_14px_34px_rgba(0,0,0,0.55)] backdrop-blur-md active:scale-95"
         >
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-black/40"></div>
-        </div>
-
-        {/* Content */}
-        <div className="container relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl"
-          >
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-white">
-              From Cantagalo<br />
-              to the World
-            </h1>
-            <p className="text-lg md:text-xl text-gray-100 mb-8 leading-relaxed max-w-2xl">
-              Urban art with identity and impact. Discover authentic artworks that transcend borders and celebrate the vibrant culture of Rio de Janeiro.
-            </p>
-            <Link href="/shop">
-              <a className="inline-block px-8 py-4 bg-white text-black font-bold text-lg hover:bg-gray-200 transition-colors">
-                Explore the Collection
-              </a>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Featured Artworks */}
-      <section className="py-24 md:py-32 lg:py-40 bg-white">
-        <div className="container">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Featured Artworks</h2>
-          <p className="text-lg text-gray-600 mb-16 max-w-2xl">
-            Explore our curated selection of the most impactful pieces from BERO's collection.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                {...product}
-                onAddToCart={() => console.log('Add to cart:', product.id)}
-                onAddToWishlist={() => console.log('Add to wishlist:', product.id)}
-              />
-            ))}
-          </div>
-
-          <div className="text-center mt-16">
-            <Link href="/shop">
-              <a className="inline-block px-8 py-3 border-2 border-black text-black font-semibold hover:bg-black hover:text-white transition-colors">
-                View All Products
-              </a>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 md:py-32 lg:py-40 bg-black text-white">
-        <div className="container text-center">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Ready to Own a Piece of Art?
-          </h2>
-          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Explore our complete collection and discover the perfect artwork for your space.
-          </p>
-          <Link href="/shop">
-            <a className="inline-block px-8 py-4 bg-white text-black font-bold text-lg hover:bg-gray-200 transition-colors">
-              Start Shopping
-            </a>
-          </Link>
-        </div>
-      </section>
-    </Layout>
+          <span>{t("nav.cta")}</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
   );
 }

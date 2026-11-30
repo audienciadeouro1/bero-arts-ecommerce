@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { Link } from 'wouter';
-import { Menu, X, ShoppingCart, Search, Heart } from 'lucide-react';
-import { useAuth } from '@/_core/hooks/useAuth';
+import { useState } from "react";
+import { Link } from "wouter";
+import { Menu, X, ShoppingCart, Search, Heart } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import LanguageFlags from "./landing/LanguageFlags";
 
 interface HeaderProps {
   cartCount?: number;
@@ -10,91 +11,88 @@ interface HeaderProps {
 
 export default function Header({ cartCount = 0, wishlistCount = 0 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, isAuthenticated } = useAuth();
+  const { t } = useTranslation();
 
   const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Shop', href: '/shop' },
-    { label: 'About', href: '/about' },
-    { label: 'Collections', href: '/collections' },
-    { label: 'Contact', href: '/contact' },
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.shop"), href: "/shop" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.collections"), href: "/collections" },
+    { label: t("nav.contact"), href: "/contact" },
   ];
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <div className="container flex items-center justify-between h-20">
-        {/* Logo */}
-        <Link href="/">
-          <a className="flex-shrink-0 font-bold text-2xl tracking-tight">
-            BERO<br className="hidden" />
-            <span className="text-sm font-normal">ARTS</span>
-          </a>
+    <header className="sticky top-0 z-50 border-b border-[#161412]/10 bg-[#F4EFE6]/95 text-[#161412] backdrop-blur-md">
+      <div className="container flex h-20 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5 bg-[#11100E] px-3 py-1.5">
+          <img
+            src="/images/bero/logo-caza-do-bero.png"
+            alt="Caza do Béro Ateliê"
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href}>
-              <a className="text-sm font-medium hover:text-gray-600 transition-colors">
-                {link.label}
-              </a>
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-xs font-medium tracking-[0.14em] uppercase transition-colors hover:text-[#D94B2B]"
+            >
+              {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-4">
-          {/* Search Icon */}
-          <button className="p-2 hover:bg-gray-100 transition-colors">
-            <Search size={20} />
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:block">
+            <LanguageFlags variant="light" compact />
+          </div>
+
+          <button className="p-2 transition-colors hover:bg-[#161412]/5" aria-label="Buscar">
+            <Search size={18} />
           </button>
 
-          {/* Wishlist Icon */}
-          <Link href="/wishlist">
-            <a className="relative p-2 hover:bg-gray-100 transition-colors">
-              <Heart size={20} />
-              {wishlistCount > 0 && (
-                <span className="absolute top-1 right-1 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                  {wishlistCount}
-                </span>
-              )}
-            </a>
+          <Link href="/wishlist" className="relative p-2 transition-colors hover:bg-[#161412]/5">
+            <Heart size={18} />
+            {wishlistCount > 0 && (
+              <span className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#D94B2B] text-[10px] text-white">
+                {wishlistCount}
+              </span>
+            )}
           </Link>
 
-          {/* Cart Icon */}
-          <Link href="/cart">
-            <a className="relative p-2 hover:bg-gray-100 transition-colors">
-              <ShoppingCart size={20} />
-              {cartCount > 0 && (
-                <span className="absolute top-1 right-1 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </a>
+          <Link href="/cart" className="relative p-2 transition-colors hover:bg-[#161412]/5">
+            <ShoppingCart size={18} />
+            {cartCount > 0 && (
+              <span className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#D94B2B] text-[10px] text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
 
-          {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden p-2 hover:bg-gray-100 transition-colors"
+            className="p-2 transition-colors hover:bg-[#161412]/5 md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Menu"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <nav className="md:hidden border-t border-gray-200 bg-white">
-          <div className="container py-4 flex flex-col gap-4">
+        <nav className="border-t border-[#161412]/10 bg-[#F4EFE6] md:hidden">
+          <div className="container flex flex-col gap-4 py-4">
+            <LanguageFlags variant="light" />
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <a
-                  className="text-sm font-medium hover:text-gray-600 transition-colors block"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
+              <Link
+                key={link.href}
+                href={link.href}
+                className="block text-sm font-medium tracking-wider uppercase hover:text-[#D94B2B]"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.label}
               </Link>
             ))}
           </div>

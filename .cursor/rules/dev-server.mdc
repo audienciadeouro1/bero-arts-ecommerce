@@ -1,0 +1,19 @@
+---
+description: Regras para servidor de desenvolvimento e shell
+alwaysApply: true
+---
+
+# Servidor de Desenvolvimento
+
+## Evitar travamento em "interactive shell awaiting input"
+- **SEMPRE** rode `pnpm run dev` ou `pnpm run dev:clean` com **is_background: true**
+- Nunca execute o servidor em foreground quando o objetivo é deixá-lo rodando
+- Após iniciar, continue com as próximas tarefas - não espere input do usuário
+
+## Porta 3000 ocupada
+- Use `pnpm run dev:clean` em vez de `pnpm run dev` quando a porta 3000 pode estar ocupada
+- O script libera a porta antes de iniciar, garantindo localhost:3000
+
+## Autonomia
+- Você tem autonomia para prosseguir após comandos longos
+- Não trave aguardando confirmação do usuário em etapas de servidor

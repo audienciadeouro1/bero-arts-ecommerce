@@ -43,14 +43,12 @@ async function startServer() {
       createContext,
     })
   );
-  // development mode uses Vite, production mode uses static files
-  if (process.env.NODE_ENV === "development") {
-    await setupVite(app, server);
-  } else {
+  // development mode is an API-only server, production mode uses static files
+  if (process.env.NODE_ENV === "production") {
     serveStatic(app);
   }
 
-  const preferredPort = parseInt(process.env.PORT || "3000");
+  const preferredPort = parseInt(process.env.PORT || "3001"); // Use 3001 as preferred port for backend
   const port = await findAvailablePort(preferredPort);
 
   if (port !== preferredPort) {
@@ -58,7 +56,7 @@ async function startServer() {
   }
 
   server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
+    console.log(`Backend server running on http://localhost:${port}/`);
   });
 }
 

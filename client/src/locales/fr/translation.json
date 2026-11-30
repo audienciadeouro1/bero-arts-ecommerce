@@ -1,0 +1,245 @@
+{
+  "welcome": "Bienvenue",
+  "change_language": "Changer de Langue",
+  "nav": {
+    "home": "Accueil",
+    "story": "L'Histoire",
+    "works": "Galerie 3D",
+    "experience": "Expérience",
+    "world": "47 Pays",
+    "visit": "Visiter",
+    "shop": "Boutique",
+    "about": "À propos",
+    "collections": "Collections",
+    "contact": "Contact",
+    "cta": "Rencontrer Béro"
+  },
+  "header": {
+    "logo_part1": "BERO",
+    "logo_part2": "ARTS"
+  },
+  "lang": {
+    "en": "Anglais",
+    "es": "Espagnol",
+    "fr": "Français",
+    "it": "Italien",
+    "pt_br": "Portugais (BR)"
+  },
+  "landing": {
+    "hero": {
+      "coords": "22°58'45\"S · 43°11'41\"W · PAVÃO-PAVÃOZINHO & CANTAGALO · RIO DE JANEIRO",
+      "kicker": "Couleur, territoire et brasilidade",
+      "title_line1": "Du toit de Cantagalo",
+      "title_line2": "vers 47 pays.",
+      "subtitle": "Entre Copacabana et Ipanema, Béro transforme l'énergie de la favela, la samba et l'âme carioca en toiles acryliques lumineuses. Venez le rencontrer à Rio.",
+      "cta_primary": "Planifier une Visite",
+      "cta_secondary": "Explorer en 3D",
+      "scroll_hint": "Faites défiler pour entrer dans l'atelier",
+      "beat1_tag": "01 · LA TERRASSE",
+      "beat1_title": "Là où l'horizon devient peinture.",
+      "beat1_text": "Sur les hauteurs de Pavão-Pavãozinho et Cantagalo, face à l'océan de Copacabana et d'Ipanema, chaque toile naît devant la colline qui a forgé l'artiste.",
+      "beat2_tag": "02 · LE MÉTIER",
+      "beat2_title": "28 ans de pinceau et de couleur.",
+      "beat2_text": "Artiste autodidacte né dans la communauté, Béro a forgé un trait unique qui a fait des rues de Rio sa première galerie.",
+      "beat3_tag": "03 · LE TERRITOIRE",
+      "beat3_title": "Maisons vivantes sous soleil et lune.",
+      "beat3_text": "Des mosaïques colorées de la colline aux Brasileirinhos d'Ipanema : des œuvres originales aujourd'hui présentes dans 47 pays."
+    },
+    "story": {
+      "tag": "01 · QUI EST BÉRO",
+      "title": "La favela comme origine.\nLa couleur comme langage.",
+      "p1": "Bernardo Araújo dos Santos, connu sous le nom de BÉRO, est né et a grandi à Pavão-Pavãozinho et Cantagalo, entre Copacabana et Ipanema. À 12 ans, il découvre la couleur aux côtés de son oncle Osvaldo Luiz de Araújo (Deco), de Carlos André et de sa mère, en peignant costumes et décors de carnaval.",
+      "p2": "Lorsque des artistes locaux lui offrent ses premières peintures acryliques et toiles, commence un parcours autodidacte de 28 ans dédié à l'harmonie des couleurs, à la poésie du quotidien et à la rencontre entre la communauté et les voyageurs du monde entier.",
+      "portrait_caption": "Béro en création dans son atelier à ciel ouvert · PPG / Cantagalo",
+      "inset_caption": "Pinceau en main, la colline en toile de fond",
+      "palette_label": "PALETTE DU TERRITOIRE · EXPLOREZ LES PIGMENTS",
+      "palette": {
+        "vermilion": { "name": "Coucher de soleil à Ipanema", "meaning": "Le feu du soir derrière le Morro Dois Irmãos" },
+        "gold": { "name": "Or de la Samba", "meaning": "La lumière qui anime chaque fenêtre du morro" },
+        "cobalt": { "name": "Nuit Carioca", "meaning": "Pleine lune sur l'Atlantique quand la samba continue" },
+        "emerald": { "name": "Vert de la Colline", "meaning": "Forêt atlantique, racines et esprit brésilien" },
+        "magenta": { "name": "Maisons Vivantes", "meaning": "Joie, contraste et rythme des ruelles de PPG" }
+      },
+      "stat_years_num": "28",
+      "stat_years_label": "Ans de création",
+      "stat_countries_num": "47",
+      "stat_countries_label": "Pays atteints",
+      "stat_medals_num": "03",
+      "stat_medals_label": "Médailles au Forte da Urca (1 Or · 2 Argent)"
+    },
+    "gallery": {
+      "tag": "02 · GALERIE 3D & BRASILEIRINHOS",
+      "manifesto_title": "Brasileirinhos",
+      "manifesto_quote": "« Les Brasileirinhos sont des personnages créés pour traduire l'essence carioca. Le métissage et la diversité y prennent forme dans une couleur équilibrée et harmonieuse. »",
+      "manifesto_note": "Depuis 28 ans, ces figures ne cessent d'évoluer tandis que de nouvelles perspectives naissent chaque semaine à l'atelier.",
+      "pillars": ["Métissage", "Diversité", "Âme Carioca", "Couleur"],
+      "drag_hint": "Glissez ou déplacez le curseur sur la toile pour l'explorer en 3D",
+      "drag_hint_mobile": "Glissez pour pivoter en 3D",
+      "swipe_hint": "Glissez",
+      "medium": "Acrylique sur toile",
+      "inquire_btn": "Se renseigner sur cette œuvre",
+      "zoom_btn": "Voir en plein écran",
+      "artworks": {
+        "ipanema_sunset": {
+          "title": "Brasileirinhos sur la Plage d'Ipanema",
+          "subtitle": "L'âme carioca entre coucher de soleil et pandeiro",
+          "story": "Cette toile saisit l'esprit de Rio à travers la samba face au Morro Dois Irmãos à Ipanema. En fin d'après-midi, la musique surgit spontanément et embrase tout l'horizon."
+        },
+        "berco_samba": {
+          "title": "Le Berceau de la Samba !",
+          "subtitle": "Origine, permanence et rayonnement",
+          "story": "Suite chronologique de l'œuvre précédente : la ronde retourne à son lieu d'origine. Sous un ciel incandescent et les fenêtres illuminées, la samba traverse les frontières."
+        },
+        "comissao_frente": {
+          "title": "L'Avant-Garde du Brésil !",
+          "subtitle": "Enchanté : je suis la samba.",
+          "story": "Les maisons de la colline revêtent le vert, le jaune et le bleu du drapeau brésilien derrière la percussion, entre force dansante et harmonie vibrante."
+        },
+        "inimigos_fim": {
+          "title": "Ennemis de la Fin ! La Samba Ne S'Arrête Pas !",
+          "subtitle": "Quand l'après-midi glisse dans la nuit d'Ipanema",
+          "story": "À Ipanema, un après-midi de samba ne finit jamais le jour même. Sous la lune argentée de l'Atlantique, la fête se prolonge dans une énergie lumineuse."
+        },
+        "casinhas_cantagalo": {
+          "title": "Maisons de Cantagalo",
+          "subtitle": "Architecture affective sous la pleine lune",
+          "story": "Le rythme géométrique de Béro transforme les façades superposées de Cantagalo en une mosaïque vivante où chaque fenêtre renferme une histoire."
+        },
+        "roda_morro": {
+          "title": "Ronde de Samba sur la Colline",
+          "subtitle": "Bero Arts au cœur de la communauté",
+          "story": "Sous le soleil couchant, les Brasileirinhos célèbrent ensemble en portant fièrement la signature BERO ARTS."
+        }
+      }
+    },
+    "experience": {
+      "tag": "03 · VIVEZ CETTE EXPÉRIENCE À RIO",
+      "title": "Découvrez le Rio que les\ncircuits classiques ignorent.",
+      "subtitle": "Vous séjournez à Ipanema ou Copacabana ? À quelques minutes seulement, sur les hauteurs de Cantagalo, l'atelier vivant de Béro vous offre une vue inoubliable et une rencontre authentique.",
+      "view_badge": "VUE RÉELLE DEPUIS CANTAGALO SUR IPANEMA ET DOIS IRMÃOS",
+      "cards": {
+        "atelier": {
+          "num": "01",
+          "badge": "EXPÉRIENCE SIGNATURE",
+          "title": "Visite à la Caza do Béro · Ateliê",
+          "location": "Pavão-Pavãozinho & Cantagalo · Zone Sud",
+          "description": "Montez découvrir l'atelier de l'artiste entre Copacabana et Ipanema. Observez Béro peindre en direct, découvrez l'histoire des Brasileirinhos et choisissez une toile originale."
+        },
+        "ipanema": {
+          "num": "02",
+          "badge": "GALERIE À CIEL OUVERT",
+          "title": "Rencontre sur le Bord de Mer d'Ipanema",
+          "location": "Orla d'Ipanema · Rio de Janeiro",
+          "description": "C'est sur le front de mer que la rue est devenue galerie pour 47 pays. Organisez une rencontre près de la plage d'Ipanema pour admirer les toiles à la lumière naturelle de Rio."
+        },
+        "travel": {
+          "num": "03",
+          "badge": "PRÊT POUR LE VOL",
+          "title": "Toile Originale Facile à Emporter",
+          "location": "Tube protecteur ou expédition internationale",
+          "description": "Les toiles en coton s'enroulent en toute sécurité dans un tube rigide léger qui passe facilement dans vos bagages, ou peuvent être expédiées dans le monde entier."
+        }
+      },
+      "trust": {
+        "location_title": "À 5 min d'Ipanema",
+        "location_desc": "Entre Copacabana et Ipanema, près du métro General Osório.",
+        "safe_title": "Accueil Direct & Chaleureux",
+        "safe_desc": "Rendez-vous organisé directement avec Béro à un point de rencontre facile.",
+        "luggage_title": "Voyage Sans Souci",
+        "luggage_desc": "Toiles roulées en tube rigide protecteur, idéales pour l'avion.",
+        "direct_title": "100% Direct de l'Artiste",
+        "direct_desc": "Œuvre originale signée sans intermédiaire, soutenant l'art local."
+      }
+    },
+    "encounters": {
+      "tag": "04 · DE PPG VERS LE MONDE",
+      "title": "L'œuvre circule.\nLes rencontres demeurent.",
+      "subtitle": "Voyageurs de 47 pays et figures majeures de la culture brésilienne ont croisé le chemin de Béro. Chaque toile emporte un souffle vivant de Rio vers un autre continent.",
+      "items": {
+        "family": { "title": "Visiteurs à Cantagalo", "role": "Famille repartant avec deux toiles originales" },
+        "jonathan": { "title": "Jonathan Azevedo", "role": "Acteur brésilien · Visite à l'atelier" },
+        "bk": { "title": "BK' (Abebe Bikila)", "role": "Rappeur, chanteur et compositeur" },
+        "trio": { "title": "Œuvres & Connexions", "role": "Voyageurs célébrant leurs toiles à PPG" }
+      },
+      "trajectory_tag": "RECONNAISSANCE & EXPOSITIONS",
+      "trajectory_title": "Un parcours bâti entre la communauté et les salons d'art.",
+      "timeline": [
+        { "period": "3× FORTE DA URCA", "title": "Salon des Beaux-Arts, École Supérieure de Guerre", "detail": "Récompensé par 1 Médaille d'Or et 2 Médailles d'Argent." },
+        { "period": "FORMATION", "title": "École d'Art Arte e Rabisco", "detail": "Six mois d'études artistiques au centre de Rio de Janeiro." },
+        { "period": "JUSQU'EN 2023", "title": "Liga da Defesa Nacional · Nós do Morro · MUF", "detail": "Expositions au Centre Culturel de la Justice du Travail, Nós do Morro (2022) et Museu de Favela (nov. 2023)." },
+        { "period": "2024", "title": "Casa de Cultura Laura Alvim, Ipanema", "detail": "Exposition du programme Cidade Integrada du Gouvernement de l'État de Rio." },
+        { "period": "AOÛT 2026", "title": "Casa de Cultura Nós do Morro, Vidigal", "detail": "Exposition célébrant 28 ans de création et des œuvres inédites." }
+      ]
+    },
+    "visit": {
+      "tag": "05 · PLANIFIEZ VOTRE RENCONTRE",
+      "title": "L'art naît sur le territoire.\nVenez le découvrir de près.",
+      "subtitle": "Préparez votre message en quelques secondes et contactez directement Béro sur Instagram pour organiser votre visite à Cantagalo, une rencontre à Ipanema ou une œuvre sur mesure.",
+      "step_experience": "Comment souhaitez-vous vivre cette expérience ?",
+      "exp_options": {
+        "atelier": "Visiter la Caza do Béro (Atelier à Cantagalo)",
+        "ipanema": "Rencontrer Béro sur le front de mer d'Ipanema",
+        "commission": "Acquérir ou commander une toile originale"
+      },
+      "step_group": "Nombre de personnes ?",
+      "step_when": "Quand serez-vous à Rio ? (optionnel)",
+      "when_placeholder": "Ex : 15 au 20 décembre",
+      "preview_label": "VOTRE MESSAGE PRÊT À ENVOYER",
+      "msg_template": "Bonjour Béro ! J'ai découvert votre site et j'aimerais {{experience}} à Rio de Janeiro ({{group}} personnes{{when}}). Comment pouvons-nous organiser cela ?",
+      "msg_when_prefix": ", dates : ",
+      "btn_instagram": "Copier le message & ouvrir @beronavoz_",
+      "btn_copy": "Copier le message",
+      "copied_toast": "Message copié ! Collez-le dans un message privé à @beronavoz_ sur Instagram.",
+      "shop_note": "Vous souhaitez parcourir le catalogue avant votre visite ?",
+      "shop_cta": "Ouvrir la Boutique Bero Arts",
+      "address_label": "TERRITOIRE",
+      "address_value": "Pavão-Pavãozinho & Cantagalo · Rio de Janeiro, Brésil",
+      "social_label": "INSTAGRAM OFFICIEL",
+      "footer_rights": "BÉRO ARTS · Bernardo Araújo dos Santos · Couleur, territoire et brasilidade."
+    }
+  },
+  "home": {
+    "hero": {
+      "title_part1": "De Cantagalo",
+      "title_part2": "au Monde",
+      "description": "Art urbain avec identité et impact.",
+      "explore_collection": "Explorer la Collection"
+    },
+    "featured": {
+      "title": "Œuvres en Vedette",
+      "description": "Explorez notre sélection curatée.",
+      "view_all_products": "Voir Tous les Produits"
+    },
+    "cta": {
+      "title": "Prêt à Posséder une Œuvre d'Art ?",
+      "description": "Explorez notre collection complète.",
+      "start_shopping": "Commencer à Acheter"
+    }
+  },
+  "shop": {
+    "title": "Boutique",
+    "description": "Découvrez notre collection de toiles originales et éditions exclusives de Béro.",
+    "search_placeholder": "Rechercher des œuvres...",
+    "categories_title": "Catégories",
+    "category": {
+      "all_products": "Toutes les Œuvres",
+      "prints": "Estampes",
+      "frames": "Toiles Originales",
+      "tshirts": "T-shirts",
+      "mugs": "Tasses",
+      "floor_art": "Édition Spéciale",
+      "limited_edition": "Édition Limitée"
+    },
+    "sort_by_title": "Trier par",
+    "sort_by": {
+      "newest": "Les plus récents",
+      "price_low": "Prix : croissant",
+      "price_high": "Prix : décroissant",
+      "popular": "Les plus populaires"
+    },
+    "no_products_found": "Aucune œuvre trouvée."
+  },
+  "about": {
+    "under_construction_title": "Page en Construction"
+  }
+}

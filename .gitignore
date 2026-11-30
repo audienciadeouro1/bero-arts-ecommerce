@@ -110,5 +110,9 @@ temp/
 .webdev/
 
 # Manus files
+.manus/
 .manus-logs/
 client/public/__manus__/version.json
+
+# local temp (render/build caches)
+_temp/
