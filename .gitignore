@@ -116,3 +116,5 @@ client/public/__manus__/version.json
 
 # local temp (render/build caches)
 _temp/
+.vercel
+.env*
